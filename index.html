@@ -208,3 +208,58 @@ footer{padding:34px 0 44px;text-align:center;color:var(--ink2);font-size:13px}
 .rev{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rev.in{opacity:1;transform:none}
 @media(max-width:640px){.hero img.ph{height:340px}.countNums .cell{min-width:56px}.topnav a{padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Welcome">
+  <canvas id="introCanvas"></canvas>
+  <div id="introInner">
+    <div id="introLogo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff7e8" stroke-width="1.8" stroke-linecap="round"><path d="M4 20 14 6l4 3-9 11H4z"/><circle cx="18.5" cy="17.5" r="2.6"/><path d="M14 6l2-2.5L19 6"/></svg></div>
+    <div id="introTitle">CricKit</div>
+    <div id="introSub">India vs Sri Lanka &middot; 13&ndash;27 December 2026</div>
+    <div id="introBar"><div id="introFill"></div></div>
+  </div>
+  <button id="introSkip" type="button">Skip intro</button>
+</div>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="logo" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff7e8" stroke-width="1.8" stroke-linecap="round"><path d="M4 20 14 6l4 3-9 11H4z"/><circle cx="18.5" cy="17.5" r="2.6"/><path d="M14 6l2-2.5L19 6"/></svg></span>CricKit</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#fixtures">Fixtures</a><a href="#squads">Squads</a><a href="#xi">My XI</a><a href="#predictor">Predictor</a><a href="#rivalry">Rivalry</a><a href="#quiz">Quiz</a><a href="#venues">Venues</a><a href="#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero rev">
+    <img class="ph" src="crickit-hero.webp" alt="A batsman silhouetted under floodlights in a packed stadium at dusk" onerror="this.style.display='none'">
+    <div class="veil"></div>
+    <div class="heroTxt">
+      <div class="eyebrow" style="color:var(--gold)">Muthoot FinCorp white-ball series &middot; India at home</div>
+      <h1>Six matches.<br>Two captains.<br><em>One score to settle.</em></h1>
+      <p>Sri Lanka beat India 2&ndash;0 in the ODIs last time they met. Now Gill&rsquo;s India get their reply &mdash; three ODIs, three T20Is, six cities, fifteen days.</p>
+    </div>
+  </div>
+
+  <div class="countCard rev">
+    <div>
+      <div class="lbl">First ball &middot; 1st ODI</div>
+      <div class="match">Sun 13 Dec, 2:00 PM &middot; Visakhapatnam</div>
+      <div class="helper" id="countNote">Gill leads the ODIs. Iyer leads the T20Is.</div>
+    </div>
+    <div class="countNums" aria-label="Countdown to the first ODI">
+      <div class="cell"><div class="num" id="cdD">&ndash;</div><div class="cap">Days</div></div>
+      <div class="cell"><div class="num" id="cdH">&ndash;</div><div class="cap">Hours</div></div>
+      <div class="cell"><div class="num" id="cdM">&ndash;</div><div class="cap">Mins</div></div>
+      <div class="cell"><div class="num" id="cdS">&ndash;</div><div class="cap">Secs</div></div>
+    </div>
+  </div>
+
+  <section id="series" class="rev">
+    <div class="secHead"><h2>The series at a glance</h2><span class="helper">Squads announced 4 Dec 2026 &middot; BCCI</span></div>
+    <div class="strip">
+      <div class="statCard"><div class="big">3 + 3</div><div class="small">Three ODIs (13&ndash;19 Dec), then three T20Is (22&ndash;27 Dec). India&rsquo;s last 50-over assignment of 2026.</div></div>
+      <div class="statCard"><div class="big">Gill / Iyer</div><div class="small">Shubman Gill captains the ODIs (KL Rahul his deputy). Shreyas Iyer captains the T20Is (Tilak Varma deputy).</div></div>
