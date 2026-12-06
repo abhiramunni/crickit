@@ -741,3 +741,56 @@ function renderQuiz(){
   b.addEventListener('click',function(){answerQuiz(i,b)});
   opts.appendChild(b);
  });
+ $('#quizExplain').className='explain';$('#quizExplain').textContent='';
+ $('#quizNext').disabled=true;
+ $('#quizNext').textContent=quizIdx===QUIZ.length-1?'See my score':'Next question';
+ $('#quizScore').textContent=quizIdx>0?('Score so far: '+quizScore+' / '+quizIdx):'';
+ var dots=$('#quizDots');dots.innerHTML='';
+ QUIZ.forEach(function(_,i){var d=document.createElement('i');if(quizAns[i]===true)d.className='right';else if(quizAns[i]===false)d.className='wrong';dots.appendChild(d)});
+}
+function answerQuiz(i,btn){
+ var q=QUIZ[quizIdx];
+ $$('#quizOpts .quizOpt').forEach(function(b,bi){b.disabled=true;if(bi===q.a)b.classList.add('right');else if(bi===i)b.classList.add('wrong')});
+ var right=i===q.a;quizAns[quizIdx]=right;if(right)quizScore++;
+ var ex=$('#quizExplain');ex.textContent=(right?'Correct. ':'Not quite. ')+q.why;ex.classList.add('show');
+ $('#quizNext').disabled=false;renderDotsOnly();
+}
+function renderDotsOnly(){var dots=$('#quizDots');dots.innerHTML='';QUIZ.forEach(function(_,i){var d=document.createElement('i');if(quizAns[i]===true)d.className='right';else if(quizAns[i]===false)d.className='wrong';dots.appendChild(d)})}
+$('#quizNext').addEventListener('click',function(){
+ if(quizIdx<QUIZ.length-1){quizIdx++;renderQuiz()}
+ else{
+  var best=Math.max(state.quizBest,quizScore);state.quizBest=best;state.quizDone=true;save();
+  $('#quizQ').textContent='You scored '+quizScore+' out of 8'+(quizScore===8?' \u2014 a perfect innings!':quizScore>=6?' \u2014 strong knock!':quizScore>=4?' \u2014 a steady start.':' \u2014 time for the nets.');
+  $('#quizOpts').innerHTML='';
+  $('#quizExplain').className='explain';$('#quizExplain').textContent='Best score saved: '+best+' / 8. The answers are in the Rivalry section above \u2014 go have another look, then try again.';
+  $('#quizExplain').classList.add('show');
+  $('#quizNext').disabled=true;$('#quizScore').textContent='Final score: '+quizScore+' / 8';
+ }
+});
+$('#quizRestart').addEventListener('click',function(){quizIdx=0;quizScore=0;quizAns=[];renderQuiz()});
+renderQuiz();
+
+/* ---------------- venues + guides ---------------- */
+(function(){
+ var g=$('#venueGrid');
+ VENUES.forEach(function(v){
+  var d=document.createElement('div');d.className='venue';
+  d.innerHTML='<div class="vn">'+esc(v.n)+'</div><div class="vc">'+esc(v.c)+'</div><p>'+esc(v.t)+'</p>';
+  g.appendChild(d);
+ });
+ var acc=$('#guideAcc');
+ GUIDES.forEach(function(gd){
+  var item=document.createElement('div');item.className='accItem';
+  item.innerHTML='<button type="button" class="q"><span>'+esc(gd.q)+'</span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b07d3c" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="a">'+esc(gd.a)+'</div>';
+  item.querySelector('.q').addEventListener('click',function(){item.classList.toggle('open')});
+  acc.appendChild(item);
+ });
+})();
+
+/* ---------------- copy / samples / erase ---------------- */
+function copyText(txt,msg){
+ function done(){toast(msg)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}
+ else fallback();
+ function fallback(){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){toast('Copy did not work here \u2014 select the text manually')}}
+}
