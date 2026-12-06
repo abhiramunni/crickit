@@ -635,3 +635,50 @@ function renderSquads(){
   grid.appendChild(d);
  });
  var notes={
+  ODI:{IND:'Sanju Samson was left out of the T20I squad; Iyer lost the ODI vice-captaincy to KL Rahul. Bumrah and Jadeja return for the ODIs.',SL:'Kusal Mendis leads both formats. Wellalage and Theekshana are the spin threat India must handle better than in Aug 2024.'},
+  T20I:{IND:'Iyer captains, Tilak is his deputy. Teenage opener Vaibhav Sooryavanshi is the name to watch; Siraj returns in both formats.',SL:'A younger look: Lahiru Udara and Sineth Jayawardena come in. Theekshana and Chameera lead the bowling.'}
+ };
+ $('#squadNote').textContent=notes[curFmt][curTeam];
+}
+$$('[data-fmt]').forEach(function(b){b.addEventListener('click',function(){$$('[data-fmt]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');curFmt=b.dataset.fmt;renderSquads()})});
+$$('[data-team]').forEach(function(b){b.addEventListener('click',function(){$$('[data-team]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');curTeam=b.dataset.team;renderSquads()})});
+renderSquads();
+
+/* ---------------- XI picker ---------------- */
+function roleOf(name){var p=SQUADS.ODI.IND.filter(function(x){return x.n===name})[0];return p?p.r:''}
+function renderXI(){
+ var list=$('#pickList');list.innerHTML='';
+ SQUADS.ODI.IND.forEach(function(p){
+  var inn=state.xi.indexOf(p.n)!==-1;
+  var row=document.createElement('div');row.className='pickRow'+(inn?' sel':'');
+  row.innerHTML='<div><div class="nm">'+esc(p.n)+'</div><div class="role">'+p.r+' &middot; '+esc(p.note)+'</div></div>'+
+   '<button type="button" data-n="'+esc(p.n)+'" class="'+(inn?'in':'')+'">'+(inn?'In XI':'Add')+'</button>';
+  list.appendChild(row);
+ });
+ list.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+  var n=b.dataset.n,i=state.xi.indexOf(n);
+  if(i!==-1){state.xi.splice(i,1)}
+  else{if(state.xi.length>=11){toast('Your XI is full \u2014 remove someone first');return}state.xi.push(n)}
+  save();renderXI();
+ })});
+ var slots=$('#xiSlots');slots.innerHTML='';
+ for(var i=0;i<11;i++){
+  var s=document.createElement('span');
+  if(state.xi[i]){s.className='slot filled';s.textContent=(i+1)+'. '+state.xi[i]}
+  else{s.className='slot empty';s.textContent=(i+1)+'. \u2014'}
+  slots.appendChild(s);
+ }
+ var wk=state.xi.filter(function(n){return roleOf(n)==='WK'}).length;
+ var bat=state.xi.filter(function(n){return roleOf(n)==='BAT'||roleOf(n)==='WK'}).length;
+ var bowl=state.xi.filter(function(n){return roleOf(n)==='BOWL'||roleOf(n)==='AR'}).length;
+ $('#xiCount').textContent=state.xi.length+' / 11';
+ var mw=$('#mWk');mw.querySelector('.mv').textContent=wk;mw.className='meter '+(wk>=1?'ok':'bad');
+ var mb=$('#mBat');mb.querySelector('.mv').textContent=bat;mb.className='meter';
+ var mbo=$('#mBowl');mbo.querySelector('.mv').textContent=bowl;mbo.className='meter '+(bowl>=5?'ok':'bad');
+ var msg=$('#xiMsg');
+ if(state.xi.length<11)msg.textContent='Pick '+(11-state.xi.length)+' more player'+(11-state.xi.length===1?'':'s')+' to complete your team.';
+ else if(wk<1)msg.textContent='Your XI has 11 players, but no wicketkeeper \u2014 swap one out for Rahul or Ishan.';
+ else if(bowl<5)msg.textContent='Your XI has 11 players, but only '+bowl+' bowling options \u2014 you need at least 5.';
+ else msg.textContent='Balanced XI \u2014 a keeper, '+bat+' batters and '+bowl+' bowling options. Ready for Vizag.';
+}
+$('#suggestXi').addEventListener('click',function(){state.xi=SUGGESTED_XI.slice();save();renderXI();toast('Suggested XI loaded')});
