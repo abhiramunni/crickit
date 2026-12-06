@@ -468,3 +468,50 @@ var SQUADS={
    {n:'Dushmantha Chameera',r:'BOWL',note:'Express pace'},
    {n:'Asitha Fernando',r:'BOWL',note:'Seam bowler'},
    {n:'Dilshan Madushanka',r:'BOWL',note:'Left-arm pace'},
+   {n:'Eshan Malinga',r:'BOWL',note:'Pace option'}]},
+ T20I:{
+  IND:[
+   {n:'Abhishek Sharma',r:'BAT',note:'Explosive opener'},
+   {n:'Vaibhav Sooryavanshi',r:'BAT',note:'Teenage opener'},
+   {n:'Tilak Varma',r:'BAT',note:'T20I vice-captain',tag:'VC'},
+   {n:'Shreyas Iyer',r:'BAT',note:'T20I captain',tag:'C'},
+   {n:'Axar Patel',r:'AR',note:'Left-arm spin all-rounder'},
+   {n:'Shahbaz Ahmed',r:'AR',note:'Left-arm spin all-rounder'},
+   {n:'Naman Dhir',r:'AR',note:'Middle-order hitter'},
+   {n:'Shivam Dube',r:'AR',note:'Power-hitting all-rounder'},
+   {n:'Ishan Kishan',r:'WK',note:'Wicketkeeper-batter'},
+   {n:'Prabhsimran Singh',r:'WK',note:'Wicketkeeper-batter'},
+   {n:'Varun Chakaravarthy',r:'BOWL',note:'Mystery spin'},
+   {n:'Arshdeep Singh',r:'BOWL',note:'Left-arm pace'},
+   {n:'Prince Yadav',r:'BOWL',note:'Young pace option'},
+   {n:'Mohammed Siraj',r:'BOWL',note:'Back in both squads'},
+   {n:'Gurnoor Brar',r:'BOWL',note:'Pace option, in both squads'}],
+  SL:[
+   {n:'Kusal Mendis',r:'WK',note:'Captain & wicketkeeper',tag:'C'},
+   {n:'Pathum Nissanka',r:'BAT',note:'Opener'},
+   {n:'Lahiru Udara',r:'WK',note:'Wicketkeeper-batter'},
+   {n:'Sineth Jayawardena',r:'BAT',note:'Young batter'},
+   {n:'Kamindu Mendis',r:'AR',note:'Bats, and bowls with both arms'},
+   {n:'Chamindu Wickramasinghe',r:'AR',note:'Seam-bowling all-rounder'},
+   {n:'Dasun Shanaka',r:'AR',note:'Former captain; big hitter'},
+   {n:'Janith Liyanage',r:'AR',note:'Seam-bowling all-rounder'},
+   {n:'Vijayakanth Viyaskanth',r:'BOWL',note:'Leg-spin'},
+   {n:'Tharindu Rathnayake',r:'BOWL',note:'Left-arm spin'},
+   {n:'Maheesh Theekshana',r:'BOWL',note:'Mystery off-spin'},
+   {n:'Dushmantha Chameera',r:'BOWL',note:'Express pace'},
+   {n:'Binura Fernando',r:'BOWL',note:'Left-arm pace'},
+   {n:'Nuwan Thushara',r:'BOWL',note:'Slingy pace'},
+   {n:'Eshan Malinga',r:'BOWL',note:'Pace option'}]}
+};
+var SUGGESTED_XI=['Shubman Gill','Rohit Sharma','Virat Kohli','Shreyas Iyer','KL Rahul','Ravindra Jadeja','Washington Sundar','Nitish Kumar Reddy','Kuldeep Yadav','Jasprit Bumrah','Mohammed Siraj'];
+var PREDICTOR=[
+ {id:'p1',q:'Who wins the ODI series?',pts:20,opts:['India 3-0','India 2-1','Sri Lanka 2-1','Sri Lanka 3-0']},
+ {id:'p2',q:'Who wins the T20I series?',pts:20,opts:['India 3-0','India 2-1','Sri Lanka 2-1','Sri Lanka 3-0']},
+ {id:'p3',q:'Most runs in the ODI series?',pts:15,opts:['Shubman Gill','Rohit Sharma','Virat Kohli','Kusal Mendis']},
+ {id:'p4',q:'Most wickets in the ODI series?',pts:15,opts:['Jasprit Bumrah','Kuldeep Yadav','Maheesh Theekshana','Dunith Wellalage']},
+ {id:'p5',q:'Player of the ODI series?',pts:15,opts:['Shubman Gill','Virat Kohli','Dunith Wellalage','Wanindu Hasaranga']},
+ {id:'p6',q:'Total sixes across all 6 matches?',pts:15,opts:['Under 60','60-79','80-99','100+']}
+];
+var QUIZ=[
+ {q:'Who won the last ODI series between India and Sri Lanka?',opts:['India 3-0','Sri Lanka 2-0','Tied 1-1','India 2-1'],a:1,why:'Sri Lanka won 2-0 in Colombo, Aug 2024 (first match tied). Their first bilateral ODI series win over India in 27 years.'},
+ {q:'Where was the 2011 World Cup final, and who won it?',opts:['Lord\u2019s \u2014 Sri Lanka','Wankhede, Mumbai \u2014 India','Eden Gardens \u2014 India','MCG \u2014 Sri Lanka'],a:1,why:'India chased 275 at the Wankhede and won by 6 wickets. Dhoni finished it with a six, 91 not out.'},
