@@ -352,3 +352,73 @@ footer{padding:34px 0 44px;text-align:center;color:var(--ink2);font-size:13px}
   </section>
 
   <section id="quiz" class="rev">
+    <div class="secHead"><h2>Quiz &mdash; how well do you know this rivalry?</h2><span class="helper">8 questions &middot; best score saved</span></div>
+    <div class="quizCard" id="quizCard">
+      <div class="qno" id="quizNo">Question 1 of 8</div>
+      <div class="qq" id="quizQ"></div>
+      <div class="quizOpts" id="quizOpts"></div>
+      <div class="explain" id="quizExplain"></div>
+      <div class="quizDots" id="quizDots"></div>
+      <div class="btnRow">
+        <button class="btn" type="button" id="quizNext" disabled>Next question</button>
+        <button class="btn ghost" type="button" id="quizRestart">Restart quiz</button>
+        <span class="helper" id="quizScore" style="align-self:center"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="venues" class="rev">
+    <div class="secHead"><h2>Venues &mdash; six grounds, six moods</h2><span class="helper">What each ground usually serves up</span></div>
+    <div class="venueGrid" id="venueGrid"></div>
+  </section>
+
+  <section id="guides" class="rev">
+    <div class="secHead"><h2>Guides &mdash; cricket, in plain words</h2><span class="helper">For the friend who is new to the game</span></div>
+    <div class="acc" id="guideAcc"></div>
+  </section>
+
+  <div class="band rev">
+    <img src="crickit-flatlay.webp" alt="Cricket bat, red ball, gloves, pads and cap laid out on a wooden table" onerror="this.style.display='none'">
+    <div class="cap">Kit ready. Picks locked. Now we wait for the first ball.</div>
+  </div>
+
+  <div class="dataCard rev">
+    <h3 style="font-size:19px">Your series plan</h3>
+    <p class="helper" style="margin-top:4px">Everything you pick lives only on this device. Copy a summary to share it, or wipe it clean.</p>
+    <div class="btnRow">
+      <button class="btn bronze" type="button" id="copySummary">Copy my series summary</button>
+      <button class="btn ghost" type="button" id="removeSamples">Remove sample picks</button>
+      <button class="btn ghost" type="button" id="replayTour">Replay the tour</button>
+      <button class="btn ghost" type="button" id="eraseAll">Erase everything</button>
+    </div>
+    <p class="helper" style="margin-top:12px">Squads and schedule: BCCI announcement, 4 Dec 2026 (via ICC, The Telegraph, Economic Times). Scores and results will change as the series is played &mdash; this hub does not carry live scores; check a scores app on match day.</p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>CricKit &middot; Built for fans of the India&ndash;Sri Lanka rivalry &middot; No account, no tracking &mdash; your picks stay on your device.</p>
+    <p style="margin-top:6px">Series: 13&ndash;27 December 2026 &middot; Muthoot FinCorp white-ball series</p>
+  </div>
+</footer>
+
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div class="coachCard">
+    <div class="eyebrow">Quick tour &middot; 30 seconds</div>
+    <h3 id="coachTitle">Welcome to CricKit</h3>
+    <p class="helper" id="coachBody" style="font-size:15px"></p>
+    <div class="coachDots" id="coachDots"><i class="on"></i><i></i><i></i></div>
+    <div class="btnRow">
+      <button class="btn" type="button" id="coachNext">Next</button>
+      <button class="btn ghost" type="button" id="coachSkip">Skip tour</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
