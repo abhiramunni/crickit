@@ -794,3 +794,60 @@ function copyText(txt,msg){
  else fallback();
  function fallback(){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){toast('Copy did not work here \u2014 select the text manually')}}
 }
+$('#copySummary').addEventListener('click',function(){
+ var watching=FIXTURES.filter(function(f){return state.watch[f.id].on}).map(function(f){return f.no+' ('+f.city+')'});
+ var picks=PREDICTOR.map(function(p){return p.q+' \u2014 '+(state.pred[p.id]||'not picked')});
+ var txt='My India vs Sri Lanka series plan (CricKit)\n'+
+  'Watching: '+(watching.length?watching.join(', '):'nothing yet')+'\n'+
+  'My XI: '+(state.xi.length?state.xi.join(', '):'not picked')+'\n'+
+  'Predictions:\n- '+picks.join('\n- ')+'\n'+
+  'Quiz best: '+state.quizBest+'/8';
+ copyText(txt,'Series summary copied');
+});
+var eraseArm=false;
+$('#removeSamples').addEventListener('click',function(){
+ if(!state.samples){toast('No sample picks left to remove');return}
+ state.watch.m2={on:false,checks:[false,false,false]};state.samples=false;save();renderFixtures();toast('Sample picks removed');
+});
+$('#eraseAll').addEventListener('click',function(){
+ if(!eraseArm){eraseArm=true;this.textContent='Tap again to erase';setTimeout(function(){eraseArm=false;var b=$('#eraseAll');if(b)b.textContent='Erase everything'},3000);return}
+ try{localStorage.removeItem(KEY)}catch(e){}
+ state=defState();state.samples=false;state.tourDone=true;save();
+ quizIdx=0;quizScore=0;quizAns=[];renderFixtures();renderSquads();renderXI();renderPred();renderQuiz();
+ this.textContent='Erase everything';eraseArm=false;toast('Everything erased');
+});
+
+/* ---------------- coach ---------------- */
+var COACH=[
+ {t:'Welcome to CricKit',b:'Everything for India vs Sri Lanka, 13\u201327 Dec: fixtures, squads, your XI, predictions and the rivalry story \u2014 in one place.'},
+ {t:'Plan your match days',b:'Tap \u201cWatching\u201d on any fixture and tick off its three match-day jobs. The Bengaluru ODI on 16 Dec is already marked for you.'},
+ {t:'Pick, predict, quiz',b:'Build your India XI for the 1st ODI, lock in six predictions, then test yourself on the rivalry quiz. All saved on your device only.'}
+];
+var coachIdx=0;
+function showCoach(i){
+ coachIdx=i;
+ $('#coachTitle').textContent=COACH[i].t;
+ $('#coachBody').textContent=COACH[i].b;
+ $$('#coachDots i').forEach(function(d,di){d.classList.toggle('on',di===i)});
+ $('#coachNext').textContent=i===COACH.length-1?'Start exploring':'Next';
+ $('#coach').classList.add('show');
+}
+function hideCoach(){ $('#coach').classList.remove('show'); state.tourDone=true; save(); }
+$('#coachNext').addEventListener('click',function(){ if(coachIdx<COACH.length-1)showCoach(coachIdx+1); else hideCoach(); });
+$('#coachSkip').addEventListener('click',hideCoach);
+$('#replayTour').addEventListener('click',function(){showCoach(0)});
+if(!state.tourDone){setTimeout(function(){showCoach(0)},900)}
+
+/* ---------------- reveal on scroll ---------------- */
+(function(){
+ var els=$$('.rev');
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:0.08});
+ els.forEach(function(e){io.observe(e)});
+})();
+
+window.CricKit={state:function(){return state},FIXTURES:FIXTURES,SQUADS:SQUADS,PREDICTOR:PREDICTOR,QUIZ:QUIZ,VENUES:VENUES,GUIDES:GUIDES,SUGGESTED_XI:SUGGESTED_XI,dismissIntro:dismissIntro,renderXI:renderXI,renderPred:renderPred};
+})();
+</script>
+</body>
+</html>
