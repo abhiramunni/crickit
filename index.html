@@ -422,3 +422,49 @@ footer{padding:34px 0 44px;text-align:center;color:var(--ink2);font-size:13px}
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function safeScroll(el){try{if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+/* ---------------- data (verified 6 Dec 2026) ---------------- */
+var FIXTURES=[
+ {id:'m1',no:'1st ODI',date:'Sun 13 Dec 2026',city:'Visakhapatnam',venue:'ACA-VDCA Stadium',time:'2:00 PM IST',fmt:'ODI',when:new Date('2026-12-13T14:00:00+05:30').getTime()},
+ {id:'m2',no:'2nd ODI',date:'Wed 16 Dec 2026',city:'Bengaluru',venue:'M. Chinnaswamy Stadium',time:'2:00 PM IST',fmt:'ODI',when:new Date('2026-12-16T14:00:00+05:30').getTime()},
+ {id:'m3',no:'3rd ODI',date:'Sat 19 Dec 2026',city:'Ahmedabad',venue:'Narendra Modi Stadium',time:'2:00 PM IST',fmt:'ODI',when:new Date('2026-12-19T14:00:00+05:30').getTime()},
+ {id:'m4',no:'1st T20I',date:'Tue 22 Dec 2026',city:'Rajkot',venue:'Niranjan Shah Stadium',time:'7:00 PM IST',fmt:'T20I',when:new Date('2026-12-22T19:00:00+05:30').getTime()},
+ {id:'m5',no:'2nd T20I',date:'Thu 24 Dec 2026',city:'Cuttack',venue:'Barabati Stadium',time:'7:00 PM IST',fmt:'T20I',when:new Date('2026-12-24T19:00:00+05:30').getTime()},
+ {id:'m6',no:'3rd T20I',date:'Sun 27 Dec 2026',city:'Pune',venue:'MCA Stadium, Gahunje',time:'7:00 PM IST',fmt:'T20I',when:new Date('2026-12-27T19:00:00+05:30').getTime()}
+];
+var SQUADS={
+ ODI:{
+  IND:[
+   {n:'Shubman Gill',r:'BAT',note:'ODI captain',tag:'C'},
+   {n:'Rohit Sharma',r:'BAT',note:'Holds the ODI world record: 264'},
+   {n:'Virat Kohli',r:'BAT',note:'50+ ODI hundreds; the chase master'},
+   {n:'Shreyas Iyer',r:'BAT',note:'Was ODI vice-captain until this series'},
+   {n:'KL Rahul',r:'WK',note:'ODI vice-captain & wicketkeeper',tag:'VC'},
+   {n:'Ishan Kishan',r:'WK',note:'Fastest ODI double-hundred (126 balls)'},
+   {n:'Ruturaj Gaikwad',r:'BAT',note:'Top-order batter'},
+   {n:'Washington Sundar',r:'AR',note:'Off-spin all-rounder'},
+   {n:'Ravindra Jadeja',r:'AR',note:'Left-arm spin, gun fielder; back in ODIs'},
+   {n:'Nitish Kumar Reddy',r:'AR',note:'Seam-bowling all-rounder'},
+   {n:'Kuldeep Yadav',r:'BOWL',note:'Left-arm wrist-spin'},
+   {n:'Jasprit Bumrah',r:'BOWL',note:'Back for the ODIs; yorker specialist'},
+   {n:'Arshdeep Singh',r:'BOWL',note:'Left-arm pace, death-overs specialist'},
+   {n:'Gurnoor Brar',r:'BOWL',note:'Pace option, in both squads'},
+   {n:'Mohammed Siraj',r:'BOWL',note:'Back in both squads'}],
+  SL:[
+   {n:'Kusal Mendis',r:'WK',note:'Captain & wicketkeeper',tag:'C'},
+   {n:'Pathum Nissanka',r:'BAT',note:'Opener; double-hundred vs Afghanistan, 2024'},
+   {n:'Avishka Fernando',r:'BAT',note:'96 in the Aug 2024 series decider'},
+   {n:'Pavan Rathnayake',r:'BAT',note:'Middle-order batter'},
+   {n:'Kamindu Mendis',r:'AR',note:'Bats, and bowls with both arms'},
+   {n:'Janith Liyanage',r:'AR',note:'Seam-bowling all-rounder'},
+   {n:'Sonal Dinusha',r:'AR',note:'Left-arm spin all-rounder'},
+   {n:'Dasun Shanaka',r:'AR',note:'Former captain; big hitter'},
+   {n:'Wanindu Hasaranga',r:'AR',note:'Leg-spin all-rounder'},
+   {n:'Dunith Wellalage',r:'AR',note:'Player of the Series, Aug 2024'},
+   {n:'Maheesh Theekshana',r:'BOWL',note:'Mystery off-spin'},
+   {n:'Dushmantha Chameera',r:'BOWL',note:'Express pace'},
+   {n:'Asitha Fernando',r:'BOWL',note:'Seam bowler'},
+   {n:'Dilshan Madushanka',r:'BOWL',note:'Left-arm pace'},
