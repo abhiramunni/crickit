@@ -682,3 +682,62 @@ function renderXI(){
  else msg.textContent='Balanced XI \u2014 a keeper, '+bat+' batters and '+bowl+' bowling options. Ready for Vizag.';
 }
 $('#suggestXi').addEventListener('click',function(){state.xi=SUGGESTED_XI.slice();save();renderXI();toast('Suggested XI loaded')});
+$('#clearXi').addEventListener('click',function(){state.xi=[];save();renderXI();toast('XI cleared')});
+$('#copyXi').addEventListener('click',function(){
+ if(!state.xi.length){toast('Pick your XI first');return}
+ var txt='My India XI for the 1st ODI (13 Dec, Vizag):\n'+state.xi.map(function(n,i){return (i+1)+'. '+n+' ('+roleOf(n)+')'}).join('\n');
+ copyText(txt,'XI copied');
+});
+renderXI();
+
+/* ---------------- predictor ---------------- */
+function renderPred(){
+ var grid=$('#predGrid');grid.innerHTML='';
+ PREDICTOR.forEach(function(p){
+  var card=document.createElement('div');card.className='predQ';
+  var opts=p.opts.map(function(o){
+   return '<button type="button" class="optBtn'+(state.pred[p.id]===o?' on':'')+'" data-p="'+p.id+'" data-o="'+esc(o)+'">'+esc(o)+'</button>';
+  }).join('');
+  card.innerHTML='<div class="q">'+esc(p.q)+' <span class="pts">'+p.pts+' pts</span></div><div class="opts">'+opts+'</div>';
+  grid.appendChild(card);
+ });
+ grid.querySelectorAll('.optBtn').forEach(function(b){b.addEventListener('click',function(){state.pred[b.dataset.p]=b.dataset.o;save();renderPred();renderScore()})});
+ renderScore();
+}
+function renderScore(){
+ var checks=$('#scoreChecks');checks.innerHTML='';
+ var total=0,answered=0;
+ PREDICTOR.forEach(function(p){
+  var picked=!!state.pred[p.id];
+  if(picked)answered++;
+  var right=state.predScore[p.id]===true;
+  if(right)total+=p.pts;
+  var lab=document.createElement('label');
+  lab.style.cssText='display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px;cursor:pointer';
+  lab.innerHTML='<input type="checkbox" data-p="'+p.id+'" '+(right?'checked':'')+(picked?'':' disabled')+' style="accent-color:#3f7a4e"> '+esc(p.q.replace('?',''))+' ('+p.pts+')';
+  checks.appendChild(lab);
+ });
+ checks.querySelectorAll('input').forEach(function(cb){cb.addEventListener('change',function(){state.predScore[cb.dataset.p]=cb.checked;save();renderScore()})});
+ $('#scoreTxt').textContent=total;
+ $('#scoreArc').style.strokeDashoffset=264-(264*total/100);
+ var v=$('#scoreVerdict'),h=$('#scoreHint');
+ if(answered===0){v.textContent='No calls scored yet';h.textContent='After each match, come back and mark your calls. Right = full points, wrong = zero.'}
+ else if(total>=80){v.textContent='Cricket oracle \u2014 '+total+'/100';h.textContent=answered+' of 6 calls scored. You read this series like a selector.'}
+ else if(total>=50){v.textContent='Sharp eye \u2014 '+total+'/100';h.textContent=answered+' of 6 calls scored. A few more right and you are in oracle territory.'}
+ else{v.textContent='Room to grow \u2014 '+total+'/100';h.textContent=answered+' of 6 calls scored. Even the experts get series wrong \u2014 that is the fun of it.'}
+}
+$('#resetPred').addEventListener('click',function(){state.pred={};state.predScore={};save();renderPred();toast('Predictions cleared')});
+renderPred();
+
+/* ---------------- quiz ---------------- */
+var quizIdx=0,quizScore=0,quizAns=[];
+function renderQuiz(){
+ var q=QUIZ[quizIdx];
+ $('#quizNo').textContent='Question '+(quizIdx+1)+' of '+QUIZ.length+(state.quizBest?' \u00b7 Best: '+state.quizBest+'/8':'');
+ $('#quizQ').textContent=q.q;
+ var opts=$('#quizOpts');opts.innerHTML='';
+ q.opts.forEach(function(o,i){
+  var b=document.createElement('button');b.type='button';b.className='quizOpt';b.textContent=o;
+  b.addEventListener('click',function(){answerQuiz(i,b)});
+  opts.appendChild(b);
+ });
