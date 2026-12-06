@@ -319,3 +319,36 @@ footer{padding:34px 0 44px;text-align:center;color:var(--ink2);font-size:13px}
   <section id="predictor" class="rev">
     <div class="secHead"><h2>Predictor &mdash; call it before a ball is bowled</h2><span class="helper">6 calls &middot; 100 points &middot; score yourself after the series</span></div>
     <p class="helper">Make your picks now. When the series ends, tick each call right or wrong in the score box and CricKit totals your score out of 100.</p>
+    <div class="predGrid" id="predGrid"></div>
+    <div class="scoreBox">
+      <svg class="scoreRing" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#e5d3b3" stroke-width="9"/>
+        <circle id="scoreArc" cx="50" cy="50" r="42" fill="none" stroke="#b07d3c" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/>
+        <text id="scoreTxt" x="50" y="55" text-anchor="middle" class="rv" font-size="24" fill="#221610">0</text>
+      </svg>
+      <div style="flex:1;min-width:220px">
+        <div style="font-family:Fraunces,serif;font-size:20px;font-weight:700" id="scoreVerdict">No calls scored yet</div>
+        <p class="helper" id="scoreHint">After each match, come back and mark your calls. Right = full points, wrong = zero.</p>
+        <div id="scoreChecks" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
+      </div>
+      <button class="btn ghost" type="button" id="resetPred">Clear picks</button>
+    </div>
+  </section>
+
+  <section id="rivalry" class="rev">
+    <div class="secHead"><h2>The rivalry &mdash; why this series has an edge</h2><span class="helper">Four chapters, one thread: Sri Lanka keep spoiling Indian parties</span></div>
+    <div class="storyGrid">
+      <article class="story"><div class="yr">August 2024 &middot; Colombo</div><h3>Sri Lanka win the ODIs 2&ndash;0</h3><p>First bilateral ODI series win over India in 27 years. The first match was tied, then Sri Lanka won by 32 runs and by 110 runs. Dunith Wellalage took 5 for 27 in the decider and was Player of the Series.</p></article>
+      <article class="story"><div class="yr">April 2011 &middot; Mumbai</div><h3>The World Cup final</h3><p>India chased 275 at the Wankhede to win the World Cup by 6 wickets &mdash; MS Dhoni finishing it with a six, 91 not out. Sri Lanka&rsquo;s 274 was built on Mahela Jayawardene&rsquo;s unbeaten 103.</p></article>
+      <article class="story"><div class="yr">March 1996 &middot; Kolkata</div><h3>The semi-final that stopped</h3><p>Chasing 252 at Eden Gardens, India collapsed to 120 for 8 and crowd trouble ended the match. It was awarded to Sri Lanka, who went on to win their first World Cup.</p></article>
+      <article class="story"><div class="yr">August 2024 &middot; the same tour</div><h3>India swept the T20Is 3&ndash;0</h3><p>On the same Sri Lanka tour, India won all three T20Is &mdash; then lost the ODIs. The two formats keep telling opposite stories, which is exactly why December is worth watching.</p></article>
+    </div>
+    <div class="numStrip">
+      <div class="numCard"><div class="n">27 / 30</div><div class="t">Indian wickets that fell to spin in the three Aug 2024 ODIs &mdash; the most ever in a bilateral series.</div></div>
+      <div class="numCard"><div class="n">110 runs</div><div class="t">Sri Lanka&rsquo;s winning margin in the Aug 2024 decider at the Premadasa, Colombo.</div></div>
+      <div class="numCard"><div class="n">27 years</div><div class="t">The gap since Sri Lanka&rsquo;s previous bilateral ODI series win over India (1997, 3&ndash;0 at home).</div></div>
+      <div class="numCard"><div class="n">6 cities</div><div class="t">Visakhapatnam, Bengaluru, Ahmedabad, Rajkot, Cuttack and Pune host the six matches.</div></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="rev">
