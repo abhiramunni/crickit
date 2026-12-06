@@ -534,3 +534,54 @@ var GUIDES=[
  {q:'ODI vs T20I \u2014 what\u2019s the difference?',a:'An ODI is 50 overs a side and lasts most of the day (about 7\u20138 hours). A T20I is 20 overs a side, done in about 3 hours. ODIs reward patience and building an innings; T20Is reward hitting from ball one. This series plays three of each.'},
  {q:'What is a powerplay?',a:'The first few overs, when only two fielders may stand outside the 30-yard circle \u2014 so batters can score freely. In ODIs it is the first 10 overs; in T20Is, the first 6. Losing early wickets in the powerplay hurts twice as much.'},
  {q:'What is DLS, in plain words?',a:'Duckworth-Lewis-Stern: the maths that resets a target when rain cuts a match short. It looks at how many overs and wickets the chasing team still has, then sets a fair new target. If you see a target like \u201c187 in 32 overs\u201d after rain, that is DLS at work.'},
+ {q:'What is a Super Over?',a:'If a T20I ends tied, each team bats one extra over of six balls to decide it. If that is tied too, more Super Overs follow. ODIs in a bilateral series can simply end tied \u2014 as the first match did in Aug 2024.'},
+ {q:'Why did spin trouble India so much in Aug 2024?',a:'The Premadasa pitches in Colombo were dry and grippy, and the ball turned more as the match went on. India lost 27 of 30 wickets to spin across three ODIs \u2014 the most ever in a bilateral series. Watch how India play Theekshana, Wellalage and Hasaranga this time.'},
+ {q:'How do I read a scorecard?',a:'\u201c277/4 in 50 overs\u201d means 277 runs for 4 wickets in 50 overs. Run rate is runs per over \u2014 5.54 here. A batter\u2019s \u201c91* (79)\u201d means 91 not out off 79 balls. A bowler\u2019s \u201c5/27\u201d means 5 wickets for 27 runs.'}
+];
+var CHECKLIST=['Screen & streaming ready','Snacks & drinks sorted','Friends / family invited'];
+
+/* ---------------- state ---------------- */
+var KEY='crickit-v1';
+function defState(){
+ var watch={}; FIXTURES.forEach(function(f){watch[f.id]={on:false,checks:[false,false,false]}});
+ watch.m2={on:true,checks:[true,false,false]};
+ return {v:1,watch:watch,xi:[],pred:{},predScore:{},quizBest:0,quizDone:false,samples:true,seen:false,tourDone:false};
+}
+var state;
+try{state=JSON.parse(localStorage.getItem(KEY))||defState()}catch(e){state=defState()}
+if(!state||state.v!==1)state=defState();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+save();
+
+/* ---------------- toast ---------------- */
+var toastT=null;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2600)}
+
+/* ---------------- intro ---------------- */
+var introEl=$('#intro'),introDone=false;
+function drawIntro(){
+ var c=$('#introCanvas');if(!c)return;var ctx=c.getContext('2d');if(!ctx)return;
+ function size(){c.width=c.offsetWidth;c.height=c.offsetHeight}
+ size();window.addEventListener('resize',size);
+ var dots=[];for(var i=0;i<70;i++)dots.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+0.6,s:Math.random()*0.25+0.08,o:Math.random()*0.5+0.2});
+ var t0=Date.now();
+ (function loop(){
+  if(introDone)return;
+  var ctx2=c.getContext('2d');if(!ctx2)return;
+  ctx2.clearRect(0,0,c.width,c.height);
+  var t=(Date.now()-t0)/1000;
+  var g=ctx2.createRadialGradient(c.width*0.5,c.height*0.42,10,c.width*0.5,c.height*0.42,c.width*0.55);
+  g.addColorStop(0,'rgba(232,200,122,'+(0.28+0.08*Math.sin(t*1.4))+')');g.addColorStop(1,'rgba(232,200,122,0)');
+  ctx2.fillStyle=g;ctx2.fillRect(0,0,c.width,c.height);
+  dots.forEach(function(d){var y=(d.y+ t*d.s*0.05)%1;ctx2.globalAlpha=d.o*(0.6+0.4*Math.sin(t*2+d.x*9));ctx2.fillStyle='#e8c87a';ctx2.beginPath();ctx2.arc(d.x*c.width,y*c.height,d.r,0,7);ctx2.fill()});
+  ctx2.globalAlpha=1;
+  requestAnimationFrame(loop);
+ })();
+}
+function dismissIntro(){if(introDone)return;introDone=true;introEl.classList.add('gone');setTimeout(function(){introEl.style.display='none'},650)}
+(function intro(){
+ var seen=false;try{seen=localStorage.getItem('crickit-intro-seen')==='1'}catch(e){}
+ drawIntro();
+ var dur=seen?1200:4200,started=Date.now();
+ var fill=$('#introFill');
+ (function tick(){var p=Math.min(1,(Date.now()-started)/dur);fill.style.width=(p*100)+'%';if(p<1&&!introDone)requestAnimationFrame(tick);else dismissIntro()})();
