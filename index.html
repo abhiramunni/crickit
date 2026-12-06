@@ -263,3 +263,59 @@ footer{padding:34px 0 44px;text-align:center;color:var(--ink2);font-size:13px}
     <div class="strip">
       <div class="statCard"><div class="big">3 + 3</div><div class="small">Three ODIs (13&ndash;19 Dec), then three T20Is (22&ndash;27 Dec). India&rsquo;s last 50-over assignment of 2026.</div></div>
       <div class="statCard"><div class="big">Gill / Iyer</div><div class="small">Shubman Gill captains the ODIs (KL Rahul his deputy). Shreyas Iyer captains the T20Is (Tilak Varma deputy).</div></div>
+      <div class="statCard"><div class="big">Kusal Mendis</div><div class="small">Sri Lanka&rsquo;s captain in both formats &mdash; and their wicketkeeper.</div></div>
+      <div class="statCard"><div class="big">2&ndash;0</div><div class="small">The score India are answering: Sri Lanka won the last ODI series, Aug 2024 in Colombo.</div></div>
+    </div>
+  </section>
+
+  <section id="fixtures" class="rev">
+    <div class="secHead"><h2>Fixtures</h2><span class="helper">Swipe the rail &middot; tap &ldquo;Watching&rdquo; to plan your match day</span></div>
+    <p class="helper">ODIs start 2:00 PM IST. T20Is start 7:00 PM IST. The 2nd ODI is at the Chinnaswamy in Bengaluru.</p>
+    <div class="rail" id="fixtureRail"></div>
+  </section>
+
+  <section id="squads" class="rev">
+    <div class="secHead"><h2>Squads</h2><span class="helper">15 players each &middot; tap a card&rsquo;s role to filter</span></div>
+    <div class="tabs" role="tablist" aria-label="Format">
+      <button class="tabBtn on" type="button" data-fmt="ODI">ODI squads</button>
+      <button class="tabBtn" type="button" data-fmt="T20I">T20I squads</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Team" style="margin-top:8px">
+      <button class="tabBtn on" type="button" data-team="IND">India</button>
+      <button class="tabBtn" type="button" data-team="SL">Sri Lanka</button>
+    </div>
+    <div class="squadGrid" id="squadGrid"></div>
+    <p class="helper" style="margin-top:12px" id="squadNote"></p>
+  </section>
+
+  <section id="xi" class="rev">
+    <div class="secHead"><h2>Pick your India XI</h2><span class="helper">For the 1st ODI &middot; saved on your device</span></div>
+    <p class="helper">Tap <b>Add</b> on any of the 15 ODI squad members. A proper XI needs exactly 11 players, at least one wicketkeeper and at least five bowling options (bowlers + all-rounders).</p>
+    <div class="xiWrap">
+      <div class="panel">
+        <h3>India ODI squad</h3>
+        <p class="helper">Tap Add to put a player in your XI.</p>
+        <div class="pickList" id="pickList"></div>
+      </div>
+      <div class="panel">
+        <h3>Your XI <span id="xiCount" style="color:var(--bronze)">0 / 11</span></h3>
+        <p class="helper" id="xiMsg">Pick 11 players to complete your team.</p>
+        <div class="slots" id="xiSlots"></div>
+        <div class="meterRow">
+          <div class="meter" id="mWk"><div class="mv">0</div><div class="ml">Wicketkeepers (need 1+)</div></div>
+          <div class="meter" id="mBat"><div class="mv">0</div><div class="ml">Batters in XI</div></div>
+          <div class="meter" id="mBowl"><div class="mv">0</div><div class="ml">Bowling options (need 5+)</div></div>
+        </div>
+        <div class="btnRow">
+          <button class="btn bronze" type="button" id="suggestXi">Load suggested XI</button>
+          <button class="btn ghost" type="button" id="copyXi">Copy my XI</button>
+          <button class="btn ghost" type="button" id="clearXi">Clear</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="wrap">
+  <section id="predictor" class="rev">
+    <div class="secHead"><h2>Predictor &mdash; call it before a ball is bowled</h2><span class="helper">6 calls &middot; 100 points &middot; score yourself after the series</span></div>
+    <p class="helper">Make your picks now. When the series ends, tick each call right or wrong in the score box and CricKit totals your score out of 100.</p>
