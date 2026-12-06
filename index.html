@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CricKit — India vs Sri Lanka, Dec 2026 Series Hub</title>
+<meta name="description" content="Every match, both squads, your XI, predictions and the rivalry story — India vs Sri Lanka, 13–27 Dec 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf3e7; --paper2:#f3e8d3; --card:#fffaf0; --ink:#221610; --ink2:#5c4636;
+  --bronze:#b07d3c; --amber:#d9a441; --gold:#e8c87a; --terra:#c05f33; --terra-d:#9c4a26;
+  --line:#e5d3b3; --good:#3f7a4e; --bad:#a63a2a; --shadow:0 10px 30px rgba(34,22,16,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--terra-d)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);font-weight:800}
+.helper{color:var(--ink2);font-size:13.5px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:#fff}
+.chip.odi{background:#fdf0d5;border-color:var(--amber);color:#7a5514}
+.chip.t20{background:#fbe3d8;border-color:var(--terra);color:#8a3a1d}
+.chip.ind{background:#e9f0e4;border-color:#9db98a;color:#2f5a2e}
+.chip.sl{background:#fdeeda;border-color:var(--bronze);color:#6d4a12}
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 100% at 50% 0%,#3a2413 0%,#221610 55%,#160d08 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7ead2;text-align:center;transition:opacity .6s ease,visibility .6s}
+#intro.gone{opacity:0;visibility:hidden}
+#introCanvas{position:absolute;inset:0;width:100%;height:100%}
+#introInner{position:relative;z-index:2;padding:0 22px}
+#introLogo{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;background:linear-gradient(145deg,var(--gold),var(--bronze) 55%,var(--terra));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(232,200,122,.18),0 18px 50px rgba(0,0,0,.5);animation:logoPop .9s cubic-bezier(.2,1.4,.4,1) both}
+#introLogo svg{width:52px;height:52px}
+@keyframes logoPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+#introTitle{font-size:clamp(44px,9vw,76px);font-weight:900;letter-spacing:.02em;line-height:1;animation:rise .8s .25s both}
+#introSub{font-size:clamp(15px,3.4vw,20px);color:#e8c87a;margin-top:10px;animation:rise .8s .45s both}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+#introBar{width:min(280px,70vw);height:4px;background:rgba(247,234,210,.2);border-radius:99px;margin:28px auto 0;overflow:hidden}
+#introFill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--terra));border-radius:99px}
