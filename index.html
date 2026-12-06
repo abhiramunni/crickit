@@ -585,3 +585,53 @@ function dismissIntro(){if(introDone)return;introDone=true;introEl.classList.add
  var dur=seen?1200:4200,started=Date.now();
  var fill=$('#introFill');
  (function tick(){var p=Math.min(1,(Date.now()-started)/dur);fill.style.width=(p*100)+'%';if(p<1&&!introDone)requestAnimationFrame(tick);else dismissIntro()})();
+ $('#introSkip').addEventListener('click',function(){try{localStorage.setItem('crickit-intro-seen','1')}catch(e){}dismissIntro()});
+ setTimeout(function(){try{localStorage.setItem('crickit-intro-seen','1')}catch(e){}},dur+100);
+})();
+
+/* ---------------- countdown ---------------- */
+function tickCd(){
+ var target=FIXTURES[0].when,now=Date.now(),diff=target-now;
+ if(diff<0){$('#cdD').textContent='0';$('#cdH').textContent='0';$('#cdM').textContent='0';$('#cdS').textContent='0';$('#countNote').textContent='The series is under way.';return}
+ var d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;
+ $('#cdD').textContent=d;$('#cdH').textContent=h;$('#cdM').textContent=m;$('#cdS').textContent=s;
+}
+tickCd();setInterval(tickCd,1000);
+
+/* ---------------- fixtures ---------------- */
+function renderFixtures(){
+ var rail=$('#fixtureRail');rail.innerHTML='';
+ FIXTURES.forEach(function(f,i){
+  var w=state.watch[f.id]||{on:false,checks:[false,false,false]};
+  var done=w.checks.filter(Boolean).length;
+  var card=document.createElement('article');
+  card.className='matchCard'+(i===0?' next':'');
+  var checksHtml=CHECKLIST.map(function(c,ci){
+   return '<li class="'+(w.checks[ci]?'done':'')+'"><button type="button" class="ck" data-f="'+f.id+'" data-i="'+ci+'" aria-label="Toggle '+esc(c)+'">'+(w.checks[ci]?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>':'')+'</button><span>'+esc(c)+'</span></li>';
+  }).join('');
+  card.innerHTML='<span class="chip '+f.fmt.toLowerCase()+'">'+f.fmt+'</span> '+(i===0?'<span class="chip" style="background:#fdf0d5;border-color:var(--amber);color:#7a5514">Series opener</span>':'')+
+   '<div class="date" style="margin-top:10px">'+esc(f.no)+' &middot; '+esc(f.date)+'</div>'+
+   '<div class="mvenue">'+esc(f.city)+' &mdash; '+esc(f.venue)+'</div>'+
+   '<div class="time">'+esc(f.time)+'</div>'+
+   '<div class="teams"><span>IND</span><span class="vs">VS</span><span>SL</span></div>'+
+   '<div class="watchRow"><span style="font-weight:700;font-size:14px">Watching this one?</span><span class="helper">'+done+'/3 ready</span><button type="button" class="toggle'+(w.on?' on':'')+'" data-f="'+f.id+'" aria-label="Watching toggle"></button></div>'+
+   '<ul class="miniList">'+checksHtml+'</ul>';
+  rail.appendChild(card);
+ });
+ rail.querySelectorAll('.toggle').forEach(function(b){b.addEventListener('click',function(){var w=state.watch[b.dataset.f];w.on=!w.on;save();renderFixtures();toast(w.on?'Added to your watch list':'Removed from your watch list')})});
+ rail.querySelectorAll('.ck').forEach(function(b){b.addEventListener('click',function(){var w=state.watch[b.dataset.f];w.checks[+b.dataset.i]=!w.checks[+b.dataset.i];save();renderFixtures()})});
+}
+renderFixtures();
+
+/* ---------------- squads ---------------- */
+var curFmt='ODI',curTeam='IND';
+function renderSquads(){
+ var grid=$('#squadGrid');grid.innerHTML='';
+ SQUADS[curFmt][curTeam].forEach(function(p){
+  var d=document.createElement('div');d.className='player';
+  d.innerHTML='<div class="nm">'+esc(p.n)+(p.tag?'<span class="role badge'+p.tag+'">'+(p.tag==='C'?'Captain':'Vice-captain')+'</span>':'')+'</div>'+
+   '<div style="margin-top:6px"><span class="role">'+p.r+'</span></div>'+
+   '<div class="note">'+esc(p.note)+'</div>';
+  grid.appendChild(d);
+ });
+ var notes={
