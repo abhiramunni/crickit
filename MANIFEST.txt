@@ -1,0 +1,7 @@
+CricKit — India vs Sri Lanka, Dec 2026 Series Hub
+Live: https://abhiramunni.github.io/crickit/
+index-publish.html: 61738 bytes (61732 chars), ends with </html>
+index.html (assembled, base64 photos): 1173021 bytes
+Photos: crickit-hero.webp (337688 bytes), crickit-flatlay.webp (495766 bytes)
+QA: 77/77 jsdom assertions, node --check OK, zero uncaught JS errors
+Chunks: pubchunks/p01-p18, reassembly byte-identical to index-publish.html
